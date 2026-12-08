@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>งานส่งเสริมคุณภาพการศึกษาและงานบริหาร | สำนักส่งเสริมวิชาการและงานทะเบียน</title>
+  <style>
+    :root {
+      --primary: #14365d;
+      --primary-dark: #0c2440;
+      --primary-light: #235284;
+      --accent: #d99b26;
+      --accent-hover: #b88119;
+      --accent-soft: #fef6e6;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #52637a;
+      --border: #e2e8f0;
+      --success: #0f766e;
+      --shadow-sm: 0 2px 8px rgba(15, 36, 64, 0.06);
+      --shadow-md: 0 10px 25px rgba(15, 36, 64, 0.10);
+      --shadow-lg: 0 20px 45px rgba(15, 36, 64, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Leelawadee UI", "Sukhumvit Set", "Noto Sans Thai", "Sarabun", Tahoma, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      line-height: 1.25;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(217, 155, 38, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: #eef4fb;
+      color: var(--primary);
+    }
+
+    .btn-soft:hover {
+      background: #dce8f7;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    /* Hero / Header */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, #1e4d80 100%);
+      color: #fff;
+      padding: 68px 0 82px;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(217, 155, 38, 0.22), transparent 70%);
+      top: -120px;
+      right: -80px;
+    }
+
+    .hero::after {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent 70%);
+      bottom: -100px;
+      left: -60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.86rem;
+      color: #fde68a;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+      line-height: 1.3;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 1.8vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 28px;
+      max-width: 660px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Quick info strip */
+    .info-strip {
+      margin-top: -34px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .info-strip-grid {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+    }
+
+    .info-item {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-right: 1px solid var(--border);
+    }
+
+    .info-item:last-child {
+      border-right: none;
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+
+    .info-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Section common */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Services Grid (4 Cards) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0.85;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #eef4fb;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eef4fb;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .service-bullets {
+      list-style: none;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .service-bullets li {
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-bullets li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding-top: 12px;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: 22px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      margin-bottom: 10px;
+    }
+
+    .contact-box > div > p {
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 20px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .contact-list div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-cta-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 26px;
+      text-align: center;
+    }
+
+    .contact-cta-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-cta-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 18px;
+    }
+
+    .contact-cta-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.78);
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.88rem;
+      margin-top: 28px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 36, 64, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 1.22rem;
+      color: var(--primary-dark);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .modal-body p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .modal-section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 14px 0 8px;
+    }
+
+    .modal-list {
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    /* Contact Form */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.92rem;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      z-index: 1200;
+    }
+
+    .toast.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .info-strip-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .info-item:last-child {
+        border-bottom: none;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-actions-desktop {
+        display: none;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px 20px;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links .mobile-only {
+        display: block;
+      }
+
+      .hero {
+        padding: 48px 0 66px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .service-card {
+        padding: 22px 18px;
+      }
+
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (min-width: 721px) {
+      .nav-links .mobile-only {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ส่วนหัวและแถบนำทาง -->
+  <nav class="navbar" aria-label="เมนูหลัก">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>งานส่งเสริมคุณภาพการศึกษาและงานบริหาร</strong>
+          <span>สำนักส่งเสริมวิชาการและงานทะเบียน</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services" onclick="closeMobileMenu()">บริการของเรา</a></li>
+        <li><a href="#contact" onclick="closeMobileMenu()">ช่องทางติดต่อ</a></li>
+        <li class="mobile-only">
+          <button class="btn btn-primary" style="width:100%;" onclick="closeMobileMenu(); openContactModal();">
+            ติดต่อเจ้าหน้าที่
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-actions-desktop">
+        <button class="btn btn-primary" onclick="openContactModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          ติดต่อเรา
+        </button>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false" onclick="toggleMobileMenu()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ส่วนหัว (Hero Header) -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>สำนักส่งเสริมวิชาการและงานทะเบียน</span>
+        </div>
+        <h1>งานส่งเสริมคุณภาพการศึกษาและงานบริหาร</h1>
+        <p>
+          ศูนย์กลางการบริหารจัดการงานธุรการ การประกันคุณภาพการศึกษา งานบริหารทรัพยากรบุคคล
+          และงานแผน งบประมาณ และพัสดุ เพื่อสนับสนุนการดำเนินงานของสำนักและหน่วยงานต่าง ๆ อย่างมีประสิทธิภาพ
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">
+            ดูบริการทั้ง 4 ด้าน
+          </a>
+          <button class="btn btn-outline" onclick="openContactModal()">
+            ติดต่อสอบถาม / ขอรับบริการ
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- แถบสรุปข้อมูลบริการ -->
+  <div class="container info-strip">
+    <div class="info-strip-grid">
+      <div class="info-item">
+        <div class="info-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div>
+          <strong>เวลาทำการ</strong>
+          <span>จันทร์ – ศุกร์ เวลา 08.30 – 16.30 น.</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <strong>มาตรฐานบริการ</strong>
+          <span>โปร่งใส ตรวจสอบได้ ตามเกณฑ์อุดมศึกษา</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <strong>กลุ่มผู้รับบริการ</strong>
+          <span>คณาจารย์ บุคลากร คณะ และนักศึกษา</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- รายการบริการ 4 อย่างเป็นการ์ด -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">บริการหลักของเรา</span>
+        <h2>รายการงานบริการ 4 ด้าน</h2>
+        <p>เลือกดูรายละเอียด ขั้นตอน และเอกสารที่เกี่ยวข้องของแต่ละงานบริการ หรือกดติดต่อเจ้าหน้าที่ได้ทันที</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- การ์ดที่ 1 -->
+        <article class="service-card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
+                </svg>
+              </div>
+              <span class="card-number">บริการที่ 01</span>
+            </div>
+            <h3>งานบริหารและธุรการ</h3>
+            <p>บริหารจัดการงานสารบรรณ หนังสือราชการ งานประชุม และงานธุรการทั่วไปของสำนักอย่างเป็นระบบ รวดเร็ว และตรวจสอบได้</p>
+            <ul class="service-bullets">
+              <li>รับ-ส่ง ลงทะเบียน และติดตามหนังสือราชการทั้งภายในและภายนอก</li>
+              <li>จัดทำบันทึกข้อความ คำสั่ง ประกาศ และประสานงานการประชุม</li>
+              <li>ดูแลงานเลขานุการผู้บริหาร การต้อนรับ และให้บริการข้อมูลทั่วไป</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-soft" onclick="openServiceModal(0)">ดูรายละเอียด</button>
+            <button class="btn btn-secondary" onclick="openContactModal('งานบริหารและธุรการ')">ติดต่อเรื่องนี้</button>
+          </div>
+        </article>
+
+        <!-- การ์ดที่ 2 -->
+        <article class="service-card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <span class="card-number">บริการที่ 02</span>
+            </div>
+            <h3>งานประกันคุณภาพการศึกษา</h3>
+            <p>ส่งเสริม สนับสนุน และประสานงานการประกันคุณภาพการศึกษาภายในของหน่วยงานและหลักสูตร ให้เป็นไปตามเกณฑ์มาตรฐาน</p>
+            <ul class="service-bullets">
+              <li>ให้คำปรึกษาและรวบรวมข้อมูลจัดทำรายงานผลการประเมินตนเอง (SAR)</li>
+              <li>ประสานงานการตรวจประเมินคุณภาพการศึกษาภายในประจำปี</li>
+              <li>ติดตามผลการพัฒนาและข้อเสนอแนะเพื่อยกระดับคุณภาพอย่างต่อเนื่อง</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-soft" onclick="openServiceModal(1)">ดูรายละเอียด</button>
+            <button class="btn btn-secondary" onclick="openContactModal('งานประกันคุณภาพการศึกษา')">ติดต่อเรื่องนี้</button>
+          </div>
+        </article>
+
+        <!-- การ์ดที่ 3 -->
+        <article class="service-card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <span class="card-number">บริการที่ 03</span>
+            </div>
+            <h3>งานบริหารทรัพยากรบุคคล</h3>
+            <p>ดูแลงานด้านทรัพยากรบุคคลของสำนัก ตั้งแต่ทะเบียนประวัติ การลา การประเมินผลการปฏิบัติงาน ไปจนถึงการพัฒนาศักยภาพบุคลากร</p>
+            <ul class="service-bullets">
+              <li>ดำเนินการเรื่องการลา ปฏิบัติราชการนอกสถานที่ และสวัสดิการบุคลากร</li>
+              <li>ประสานงานการประเมินผลการปฏิบัติงานและการต่อสัญญาจ้าง</li>
+              <li>ส่งเสริมการอบรม สัมมนา และพัฒนาทักษะการปฏิบัติงานของเจ้าหน้าที่</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-soft" onclick="openServiceModal(2)">ดูรายละเอียด</button>
+            <button class="btn btn-secondary" onclick="openContactModal('งานบริหารทรัพยากรบุคคล')">ติดต่อเรื่องนี้</button>
+          </div>
+        </article>
+
+        <!-- การ์ดที่ 4 -->
+        <article class="service-card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+              </div>
+              <span class="card-number">บริการที่ 04</span>
+            </div>
+            <h3>งานแผน งบประมาณ และพัสดุ</h3>
+            <p>บริหารจัดการแผนปฏิบัติราชการ การจัดสรรงบประมาณ การจัดซื้อจัดจ้าง และควบคุมดูแลพัสดุครุภัณฑ์ของสำนักให้เป็นไปตามระเบียบ</p>
+            <ul class="service-bullets">
+              <li>จัดทำแผนปฏิบัติราชการ คำขอตั้งงบประมาณ และรายงานผลการดำเนินงาน</li>
+              <li>ดำเนินการจัดซื้อจัดจ้าง เบิก-จ่ายเงินงบประมาณ และวัสดุสำนักงาน</li>
+              <li>จัดทำทะเบียนคุม ตรวจสอบสภาพ ซ่อมบำรุง และจำหน่ายครุภัณฑ์ประจำปี</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-soft" onclick="openServiceModal(3)">ดูรายละเอียด</button>
+            <button class="btn btn-secondary" onclick="openContactModal('งานแผน งบประมาณ และพัสดุ')">ติดต่อเรื่องนี้</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ส่วนติดต่อ -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <h2>ต้องการคำปรึกษาหรือขอรับบริการ?</h2>
+          <p>งานส่งเสริมคุณภาพการศึกษาและงานบริหาร ยินดีให้คำแนะนำและประสานงานแก่ทุกหน่วยงานและผู้รับบริการ</p>
+          <div class="contact-list">
+            <div>
+              <strong>สถานที่ตั้ง:</strong> สำนักส่งเสริมวิชาการและงานทะเบียน (วันจันทร์ – ศุกร์ 08.30 – 16.30 น.)
+            </div>
+            <div>
+              <strong>โทรศัพท์:</strong> 043-811-128 ต่อ 4038
+            </div>
+            <div>
+              <strong>อีเมล:</strong> ASRsupport@ksu.ac.th
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cta-card">
+          <h3>ติดต่อเจ้าหน้าที่โดยตรง</h3>
+          <p>ส่งคำถาม นัดหมายขอคำปรึกษา หรือคัดลอกอีเมลติดต่อได้ทันที</p>
+          <div class="contact-cta-actions">
+            <button class="btn btn-primary" onclick="openContactModal()">
+              ส่งข้อความติดต่อเรา
+            </button>
+            <button class="btn btn-outline" onclick="copyEmail()">
+              คัดลอกอีเมลหน่วยงาน
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="currentYear"></span> งานส่งเสริมคุณภาพการศึกษาและงานบริหาร | สำนักส่งเสริมวิชาการและงานทะเบียน
+    </div>
+  </footer>
+
+  <!-- Modal รายละเอียดบริการ -->
+  <div class="modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="serviceModalTitle">รายละเอียดบริการ</h3>
+        <button class="modal-close" aria-label="ปิดหน้าต่าง" onclick="closeModal('serviceModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="serviceModalDesc"></p>
+        <div class="modal-section-title">ขั้นตอนการขอรับบริการ</div>
+        <ol class="modal-list" id="serviceModalSteps"></ol>
+        <div class="modal-section-title">เอกสารหรือข้อมูลที่ต้องเตรียม</div>
+        <ul class="modal-list" id="serviceModalDocs"></ul>
+        <button class="btn btn-primary" id="serviceModalContactBtn" style="width:100%;">
+          ติดต่อสอบถามบริการนี้
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ติดต่อ -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="contactModalTitle">ติดต่อสอบถาม / ขอรับบริการ</h3>
+        <button class="modal-close" aria-label="ปิดหน้าต่าง" onclick="closeModal('contactModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>กรอกข้อมูลด้านล่างเพื่อบันทึกเรื่องติดต่อ หรือติดต่อทางโทรศัพท์ <strong>043-811-128 ต่อ 4038</strong></p>
+        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label for="senderName">ชื่อ – นามสกุล *</label>
+            <input type="text" id="senderName" required placeholder="ระบุชื่อผู้ติดต่อ" />
+          </div>
+          <div class="form-group">
+            <label for="senderDept">หน่วยงาน / คณะ / สาขาวิชา</label>
+            <input type="text" id="senderDept" placeholder="ระบุสังกัด (ถ้ามี)" />
+          </div>
+          <div class="form-group">
+            <label for="serviceTopic">เรื่องที่ต้องการติดต่อ *</label>
+            <select id="serviceTopic" required>
+              <option value="งานบริหารและธุรการ">1. งานบริหารและธุรการ</option>
+              <option value="งานประกันคุณภาพการศึกษา">2. งานประกันคุณภาพการศึกษา</option>
+              <option value="งานบริหารทรัพยากรบุคคล">3. งานบริหารทรัพยากรบุคคล</option>
+              <option value="งานแผน งบประมาณ และพัสดุ">4. งานแผน งบประมาณ และพัสดุ</option>
+              <option value="สอบถามข้อมูลทั่วไป">สอบถามข้อมูลทั่วไป</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="senderContact">อีเมลหรือเบอร์โทรศัพท์ติดต่อกลับ *</label>
+            <input type="text" id="senderContact" required placeholder="เช่น name@ksu.ac.th หรือ 08x-xxx-xxxx" />
+          </div>
+          <div class="form-group">
+            <label for="senderMessage">รายละเอียดเพิ่มเติม *</label>
+            <textarea id="senderMessage" rows="3" required placeholder="ระบุเรื่องที่ต้องการสอบถามหรือนัดหมาย"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            ส่งข้อมูลติดต่อ
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- แถบแจ้งเตือน -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const servicesData = [
+      {
+        title: "งานบริหารและธุรการ",
+        desc: "บริการรับ-ส่งหนังสือราชการ ประสานงานเอกสารภายในและภายนอก จัดทำคำสั่ง ประกาศ งานเลขานุการการประชุม รวมถึงการให้บริการข้อมูลทั่วไปแก่บุคลากรและผู้มาติดต่อ",
+        steps: [
+          "ยื่นหนังสือราชการ บันทึกข้อความ หรือเอกสารขอรับบริการที่จุดงานสารบรรณ",
+          "เจ้าหน้าที่ลงทะเบียนรับเรื่อง คัดแยก และส่งต่อผู้รับผิดชอบหรือผู้บริหารพิจารณา",
+          "ประสานงานติดตามสถานะหนังสือหรือจัดเตรียมวาระการประชุมที่เกี่ยวข้อง",
+          "แจ้งผลการดำเนินงานและส่งมอบเอกสารตอบกลับแก่หน่วยงานหรือผู้ยื่นเรื่อง"
+        ],
+        docs: [
+          "บันทึกข้อความหรือหนังสือราชการจากหน่วยงานต้นสังกัด",
+          "เอกสารแนบหรือข้อมูลประกอบวาระการประชุม (ถ้ามี)",
+          "ข้อมูลผู้ประสานงานและหมายเลขโทรศัพท์ติดต่อกลับ"
+        ]
+      },
+      {
+        title: "งานประกันคุณภาพการศึกษา",
+        desc: "บริการให้คำปรึกษา สนับสนุน รวบรวมข้อมูล และประสานงานด้านการประกันคุณภาพการศึกษาภายในของหน่วยงาน ให้เป็นไปตามเกณฑ์มาตรฐานและแผนพัฒนาคุณภาพอย่างต่อเนื่อง",
+        steps: [
+          "แจ้งความประสงค์ขอรับคำปรึกษาหรือส่งข้อมูลประกอบตัวบ่งชี้คุณภาพ",
+          "เจ้าหน้าที่ตรวจสอบความครบถ้วนของเอกสารและหลักฐานอ้างอิง",
+          "ประสานงานกำหนดการตรวจประเมินคุณภาพการศึกษาภายในและคณะกรรมการผู้ประเมิน",
+          "สรุปผลการประเมินและติดตามการดำเนินงานตามข้อเสนอแนะ"
+        ],
+        docs: [
+          "แบบฟอร์มรายงานผลการประเมินตนเอง (SAR)",
+          "เอกสารหลักฐานอ้างอิงตามตัวบ่งชี้แต่ละองค์ประกอบ",
+          "คำสั่งแต่งตั้งคณะกรรมการดำเนินงานด้านประกันคุณภาพ (ถ้ามี)"
+        ]
+      },
+      {
+        title: "งานบริหารทรัพยากรบุคคล",
+        desc: "บริการด้านการบริหารทรัพยากรบุคคลของสำนัก ได้แก่ ทะเบียนประวัติบุคลากร การยื่นใบลา การขออนุญาตไปราชการ การประเมินผลการปฏิบัติงาน สวัสดิการ และการพัฒนาบุคลากร",
+        steps: [
+          "ยื่นคำร้องหรือเอกสารด้านบริหารทรัพยากรบุคคลผ่านระบบหรือที่เจ้าหน้าที่",
+          "เจ้าหน้าที่ตรวจสอบสิทธิ์ หลักเกณฑ์ และความถูกต้องของเอกสาร",
+          "เสนอผู้บังคับบัญชาพิจารณาลงนามอนุมัติและบันทึกข้อมูลในทะเบียนประวัติ",
+          "แจ้งผลการพิจารณาและจัดส่งสำเนาหลักฐานให้ผู้ยื่นคำร้อง"
+        ],
+        docs: [
+          "แบบฟอร์มใบลา / ขออนุญาตไปราชการ / คำร้องด้านทรัพยากรบุคคล",
+          "เอกสารรับรองหรือหนังสือเชิญอบรม สัมมนา (กรณีไปราชการหรือพัฒนาตนเอง)",
+          "แบบประเมินผลการปฏิบัติงานหรือเอกสารประกอบตามรอบการประเมิน"
+        ]
+      },
+      {
+        title: "งานแผน งบประมาณ และพัสดุ",
+        desc: "บริการด้านการจัดทำแผนปฏิบัติราชการ การวางแผนและเบิกจ่ายงบประมาณ การจัดซื้อจัดจ้าง การเบิก-จ่ายวัสดุสำนักงาน รวมถึงการควบคุมดูแลและซ่อมบำรุงครุภัณฑ์ของสำนักตามระเบียบ",
+        steps: [
+          "ยื่นคำขอตั้งงบประมาณ แผนงานโครงการ ใบเบิกวัสดุ หรือใบขอซื้อขอจ้าง",
+          "เจ้าหน้าที่ตรวจสอบความสอดคล้องของแผนงาน วงเงินงบประมาณ และระเบียบพัสดุ",
+          "ดำเนินการจัดสรรงบประมาณ จัดซื้อจัดจ้าง เบิก-จ่าย หรือประสานการซ่อมบำรุง",
+          "สรุปรายงานผลการใช้งบประมาณ ส่งมอบพัสดุ และบันทึกข้อมูลในทะเบียนคุม"
+        ],
+        docs: [
+          "แบบเสนอโครงการ / คำขอตั้งงบประมาณ หรือบันทึกข้อความขออนุมัติดำเนินการ",
+          "ใบเบิกวัสดุสำนักงาน รายละเอียดคุณลักษณะเฉพาะ (Spec) หรือใบเสนอราคา",
+          "หมายเลขครุภัณฑ์และรายละเอียดความเสียหาย (กรณีแจ้งซ่อมหรือจำหน่ายครุภัณฑ์)"
+        ]
+      }
+    ];
+
+    // ปีปัจจุบันใน Footer (แสดงเป็น พ.ศ.)
+    document.getElementById("currentYear").textContent = new Date().getFullYear() + 543;
+
+    // เมนูมือถือ
+    function toggleMobileMenu() {
+      const nav = document.getElementById("navLinks");
+      const btn = document.getElementById("menuToggle");
+      const isOpen = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function closeMobileMenu() {
+      const nav = document.getElementById("navLinks");
+      const btn = document.getElementById("menuToggle");
+      nav.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    // เปิด Modal รายละเอียดบริการ
+    function openServiceModal(index) {
+      const service = servicesData[index];
+      if (!service) return;
+
+      document.getElementById("serviceModalTitle").textContent = service.title;
+      document.getElementById("serviceModalDesc").textContent = service.desc;
+
+      const stepsEl = document.getElementById("serviceModalSteps");
+      stepsEl.innerHTML = "";
+      service.steps.forEach((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        stepsEl.appendChild(li);
+      });
+
+      const docsEl = document.getElementById("serviceModalDocs");
+      docsEl.innerHTML = "";
+      service.docs.forEach((doc) => {
+        const li = document.createElement("li");
+        li.textContent = doc;
+        docsEl.appendChild(li);
+      });
+
+      const contactBtn = document.getElementById("serviceModalContactBtn");
+      contactBtn.onclick = function () {
+        closeModal("serviceModal");
+        openContactModal(service.title);
+      };
+
+      document.getElementById("serviceModal").classList.add("open");
+    }
+
+    // เปิด Modal ติดต่อ
+    function openContactModal(topic) {
+      const selectEl = document.getElementById("serviceTopic");
+      if (topic) {
+        selectEl.value = topic;
+      }
+      document.getElementById("contactModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // ปิด Modal เมื่อคลิกพื้นหลังหรือกด ESC
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeModal("serviceModal");
+        closeModal("contactModal");
+      }
+    });
+
+    // ส่งฟอร์มติดต่อ (ทำงานแบบออฟไลน์ในหน้าเว็บ)
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const topic = document.getElementById("serviceTopic").value;
+
+      closeModal("contactModal");
+      document.getElementById("contactForm").reset();
+      showToast("บันทึกข้อมูลติดต่อจากคุณ " + name + " (" + topic + ") เรียบร้อยแล้ว");
+    }
+
+    // คัดลอกอีเมล
+    function copyEmail() {
+      const email = "ASRsupport@ksu.ac.th";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(
+          function () {
+            showToast("คัดลอกอีเมล " + email + " เรียบร้อยแล้ว");
+          },
+          function () {
+            showToast("อีเมลติดต่อ: " + email);
+          }
+        );
+      } else {
+        showToast("อีเมลติดต่อ: " + email);
+      }
+    }
+
+    // แสดงแถบแจ้งเตือน
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
